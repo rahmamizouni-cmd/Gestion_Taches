@@ -1,11 +1,8 @@
 
-# Application Python de gestion des tâches
 
-# Liste qui contient toutes les tâches
 taches = []
 
 
-# Fonction pour ajouter une tâche
 def ajouter_tache():
     titre = input("Titre de la tâche : ").strip()
 
@@ -16,7 +13,6 @@ def ajouter_tache():
         print("Tâche ajoutée avec succès.")
 
 
-# Fonction pour afficher les tâches
 def afficher_taches():
     if len(taches) == 0:
         print("Aucune tâche disponible.")
@@ -27,9 +23,17 @@ def afficher_taches():
             print(i + 1, "-", taches[i])
 
 
-# Fonction pour rechercher une tâche
 def rechercher_tache():
+
     mot_cle = input("Entrez un mot-clé : ").strip()
+
+    if mot_cle == "":
+        print("Erreur : le mot-clé ne peut pas être vide.")
+        return
+
+    if len(taches) == 0:
+        print("Aucune tâche disponible.")
+        return
 
     trouve = False
 
@@ -38,11 +42,10 @@ def rechercher_tache():
             print(i + 1, "-", taches[i])
             trouve = True
 
-        if trouve == False:
+        else:
             print("Aucune tâche trouvée.")
 
 
-# Programme principal
 while True:
 
     print("\n=== GESTION DES TÂCHES ===")
